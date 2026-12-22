@@ -1,0 +1,225 @@
+/* 颜色、圆角和字体跟 App 一样 */
+
+@font-face {
+  font-family: Poppins;
+  src: url(assets/poppins-bold.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #f2f2f7;
+  --card: #fff;
+  --text: #000;
+  --muted: #636f85;
+  --accent: #3f6fb5;
+  --letter: #1f2338;
+  --dot: #4c6ef5;
+  --frame: #1c1c1e;
+  --still: url(assets/demo-light.webp);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #000;
+    --card: #1c1c1e;
+    --text: #fff;
+    --muted: #b0bbcf;
+    --accent: #5a90d4;
+    --letter: #fff;
+    --dot: #6c8cff;
+    --frame: #3a3a3c;
+    --still: url(assets/demo-dark.webp);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* iPhone 和 iPad：跟着系统的文字大小 */
+@supports (-webkit-touch-callout: none) {
+  html { font: -apple-system-body; }
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  /* 苹方写在最前面：iOS 模拟器里先写 -apple-system，中文会变成方框 */
+  font-family: "PingFang SC", -apple-system, "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  display: grid;
+  gap: 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 20px 56px;
+}
+
+/* 名字、一句话、按钮，旁边是演示 */
+
+.hero {
+  display: grid;
+  gap: 44px;
+  justify-items: center;
+}
+
+.intro {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.icon { border-radius: 22.5%; background: var(--card); }
+.icon .letter { fill: var(--letter); }
+.icon .dot { fill: var(--dot); }
+
+h1 {
+  margin-top: 20px;
+  font: 700 min(3.25rem, 17vw)/1.15 Poppins, sans-serif;
+  letter-spacing: -.02em;
+}
+
+.lead {
+  margin-top: 8px;
+  font-size: min(1.375rem, 12.4vw);
+  font-weight: 500;
+}
+
+/* 放不下时在 <wbr> 的地方换行，不从词中间断开 */
+.lead, .note, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 20rem;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: .5rem 16px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s, opacity .15s;
+}
+
+.button:active { transform: scale(.97); opacity: .85; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+/* 点了按钮才出现，页面不跳动 */
+.soon { display: none; color: var(--text); scroll-margin-top: 100vh; }
+.soon:target { display: block; }
+.soon:target + .note { display: none; }
+
+.demo {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.phone {
+  width: min(300px, 76vw);
+  padding: 8px;
+  border-radius: 52px;
+  background: var(--frame);
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1206 / 2622;
+  border-radius: 44px;
+  background: var(--still) center / cover;
+}
+
+/* 看得见的圆是 28，能点的范围 44 */
+.toggle {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.toggle svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  padding: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+  fill: var(--muted);
+}
+
+.toggle[hidden], .toggle .play, .toggle.paused .pause { display: none; }
+.toggle.paused .play { display: inline; }
+
+/* 截图：窄的屏幕左右滑，宽的一排四张 */
+
+.shots {
+  display: flex;
+  gap: 10px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 20px;
+}
+
+.shots figure {
+  flex: 0 0 min(280px, 76vw);
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--card);
+  scroll-snap-align: start;
+}
+
+.shots figcaption {
+  margin: 4px 0 12px;
+  font-size: min(1.0625rem, 10.4vw);
+  font-weight: 600;
+  text-align: center;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+@media (min-width: 800px) {
+  main { gap: 72px; padding: 64px 32px 80px; }
+
+  .hero { grid-template-columns: 1fr 1fr; align-items: center; }
+  .intro { justify-items: start; text-align: left; }
+  h1 { font-size: 4.5rem; }
+  .lead { font-size: 1.625rem; }
+  .button { width: auto; padding-inline: 44px; }
+
+  .shots { margin: 0 -32px; padding: 0 32px; scroll-padding: 32px; }
+}
+
+@media (min-width: 1080px) {
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <style>
+    .page { fill: #fff } .letter { fill: #1f2338 } .dot { fill: #4c6ef5 }
+    @media (prefers-color-scheme: dark) { .page { fill: #1c1c1e } .letter { fill: #fff } .dot { fill: #6c8cff } }
+  </style>
+  <rect class="page" width="1024" height="1024" rx="230"/>
+  <path class="letter" transform="translate(160,770) scale(.74)" d="M325-702Q436-702 519-658Q602-614 647.5-534.5Q693-455 693-351Q693-248 647.5-168Q602-88 518.5-44Q435 0 325 0L62 0L62-702ZM314-148Q411-148 465-201Q519-254 519-351Q519-448 465-502Q411-556 314-556L233-556L233-148Z"/>
+  <circle class="dot" cx="766" cy="704" r="70"/>
+</svg>
