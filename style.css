@@ -1,37 +1,10 @@
-/* 颜色、圆角和字体跟 App 一样 */
+/* 圆角和字体跟 App 一样。颜色在 index.html 里，日间、夜间各一份 */
 
 @font-face {
   font-family: Poppins;
   src: url(assets/poppins-bold.woff2) format("woff2");
   font-weight: 700;
   font-display: swap;
-}
-
-:root {
-  color-scheme: light dark;
-  --page: #f2f2f7;
-  --card: #fff;
-  --text: #000;
-  --muted: #636f85;
-  --accent: #3f6fb5;
-  --letter: #1f2338;
-  --dot: #4c6ef5;
-  --frame: #1c1c1e;
-  --still: url(assets/demo-light.webp);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #000;
-    --card: #1c1c1e;
-    --text: #fff;
-    --muted: #b0bbcf;
-    --accent: #5a90d4;
-    --letter: #fff;
-    --dot: #6c8cff;
-    --frame: #3a3a3c;
-    --still: url(assets/demo-dark.webp);
-  }
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -52,12 +25,61 @@ body {
 }
 
 main {
+  position: relative;
   display: grid;
   gap: 56px;
   max-width: 1120px;
   margin: 0 auto;
   padding: 48px 20px 56px;
 }
+
+/* 日间 / 夜间的开关，样子跟 App 里的“周 月 年”一样 */
+
+.theme {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  display: flex;
+  padding: 3px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme[hidden] { display: none; }
+
+/* 蓝色的一块，停在选中的图标下面 */
+.theme::before {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent);
+  transition: transform .2s;
+}
+
+.theme[aria-checked="true"]::before { transform: translateX(32px); }
+
+/* 能点的范围比看得见的大一圈 */
+.theme::after { content: ""; position: absolute; inset: -4px; }
+
+.theme svg {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme[aria-checked="false"] svg:first-of-type,
+.theme[aria-checked="true"] svg:last-of-type { color: #fff; }
 
 /* 名字、一句话、按钮，旁边是演示 */
 
@@ -86,12 +108,12 @@ h1 {
 
 .lead {
   margin-top: 8px;
-  font-size: min(1.375rem, 12.4vw);
+  font-size: min(1.375rem, 10.8vw);
   font-weight: 500;
 }
 
 /* 放不下时在 <wbr> 的地方换行，不从词中间断开 */
-.lead, .note, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
+.lead, .note, h2, .features p, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
 
 .button {
   display: grid;
@@ -134,21 +156,22 @@ h1 {
   gap: 8px;
 }
 
+/* 视频还没取到的时候，框里垫着第一帧，图在 index.html 里。
+   垫在框上，不垫在 video 上：Safari 取视频的时候，有时不画 video 自己的背景 */
 .phone {
   width: min(300px, 76vw);
-  padding: 8px;
+  border: 8px solid var(--frame);
   border-radius: 52px;
-  background: var(--frame);
+  background: center / cover padding-box;
 }
 
 video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1206 / 2622;
-  border-radius: 44px;
-  background: var(--still) center / cover;
 }
+
+.phone video { aspect-ratio: 1206 / 2622; border-radius: 44px; }
 
 /* 看得见的圆是 28，能点的范围 44 */
 .toggle {
@@ -171,8 +194,70 @@ video {
   fill: var(--muted);
 }
 
-.toggle[hidden], .toggle .play, .toggle.paused .pause { display: none; }
+.toggle .play, .toggle.paused .pause { display: none; }
 .toggle.paused .play { display: inline; }
+
+/* 两个特点：窄的屏幕一上一下，宽的并排 */
+
+.features {
+  display: grid;
+  gap: 10px;
+}
+
+.features article {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--card);
+  text-align: center;
+}
+
+h2 {
+  margin-top: 12px;
+  font-size: min(1.5rem, 11.2vw);
+  line-height: 1.35;
+}
+
+.features p {
+  margin: 4px 0 20px;
+  color: var(--muted);
+  font-size: min(1rem, 8.8vw);
+  text-wrap: balance;
+}
+
+.clip {
+  position: relative;
+  margin-top: auto;
+  border-radius: 12px;
+  background: center / cover;
+}
+
+.clip video { aspect-ratio: 804 / 1014; border-radius: 12px; }
+
+/* 整段短片都能点。平时不露出按钮，停着的时候才有 */
+.clip .toggle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.clip .toggle svg {
+  width: 56px;
+  height: 56px;
+  padding: 17px;
+  background: rgb(80 80 85 / .75);
+  fill: #fff;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.clip .toggle.paused svg, .clip .toggle:focus-visible svg { opacity: 1; }
+@media (hover: hover) { .clip .toggle:hover svg { opacity: 1; } }
 
 /* 截图：窄的屏幕左右滑，宽的一排四张 */
 
@@ -211,13 +296,19 @@ video {
 @media (min-width: 800px) {
   main { gap: 72px; padding: 64px 32px 80px; }
 
-  .hero { grid-template-columns: 1fr 1fr; align-items: center; }
+  .theme { right: 32px; }
+  .hero, .features { grid-template-columns: 1fr 1fr; }
+  .hero { align-items: center; }
   .intro { justify-items: start; text-align: left; }
   h1 { font-size: 4.5rem; }
   .lead { font-size: 1.625rem; }
   .button { width: auto; padding-inline: 44px; }
 
   .shots { margin: 0 -32px; padding: 0 32px; scroll-padding: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
 
 @media (min-width: 1080px) {
