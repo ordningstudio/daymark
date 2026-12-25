@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DayMark</title>
+  <meta name="description" content="Keep track of every day.">
+  <meta property="og:title" content="DayMark">
+  <meta property="og:description" content="Keep track of every day.">
+  <link rel="alternate" hreflang="zh" href="https://ordningstudio.github.io/daymark/">
+  <link rel="alternate" hreflang="en" href="https://ordningstudio.github.io/daymark/en/">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="preload" href="../assets/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+
+  <!-- 日间和夜间的颜色，跟 App 一样 -->
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f2f7;
+      --card: #fff;
+      --text: #000;
+      --muted: #636f85;
+      --accent: #3f6fb5;
+      --letter: #1f2338;
+      --dot: #4c6ef5;
+      --frame: #1c1c1e;
+    }
+    .phone, .clip { background-image: var(--light); }
+  </style>
+  <style media="(prefers-color-scheme: dark)">
+    :root {
+      color-scheme: dark;
+      --page: #000;
+      --card: #1c1c1e;
+      --text: #fff;
+      --muted: #b0bbcf;
+      --accent: #5a90d4;
+      --letter: #fff;
+      --dot: #6c8cff;
+      --frame: #3a3a3c;
+    }
+    .phone, .clip { background-image: var(--dark); }
+  </style>
+
+  <script>
+    // 日间还是夜间：没动过开关就跟着系统，动过就记住
+    const system = matchMedia('(prefers-color-scheme: dark)')
+    let chosen
+    try { chosen = localStorage.getItem('daymark-theme') } catch {}  // 有的浏览器不让存，那就每次都跟着系统
+    const isDark = () => chosen ? chosen === 'dark' : system.matches
+
+    // 颜色、图片、视频都有两份，靠 media 来挑。这里把要用的那份改成 all，另一份改成 not all
+    function applyTheme() {
+      for (const item of document.querySelectorAll('[media]')) {
+        item.dataset.theme ??= item.getAttribute('media').includes('dark') ? 'dark' : 'light'
+        item.setAttribute('media', item.dataset.theme === (isDark() ? 'dark' : 'light') ? 'all' : 'not all')
+      }
+    }
+
+    // 页面出来以前就换好，不会闪一下，也不会先下载另一份
+    applyTheme()
+    new MutationObserver(applyTheme).observe(document, { childList: true, subtree: true })
+  </script>
+</head>
+<body>
+<main>
+
+  <nav class="tools">
+    <a class="lang" href="../" lang="zh-CN" hreflang="zh">中文</a>
+    <button class="theme" type="button" role="switch" aria-label="Dark mode" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </nav>
+
+  <section class="hero">
+    <div class="intro">
+      <svg class="icon" viewBox="0 0 1024 1024" width="76" height="76" aria-hidden="true">
+        <path class="letter" transform="translate(160,770) scale(.74)" d="M325-702Q436-702 519-658Q602-614 647.5-534.5Q693-455 693-351Q693-248 647.5-168Q602-88 518.5-44Q435 0 325 0L62 0L62-702ZM314-148Q411-148 465-201Q519-254 519-351Q519-448 465-502Q411-556 314-556L233-556L233-148Z"/>
+        <circle class="dot" cx="766" cy="704" r="70"/>
+      </svg>
+      <h1>DayMark</h1>
+      <p class="lead">Keep track of every day.</p>
+
+      <!-- 测试链接：有了以后把 #soon 换成它，中文版 index.html 里也要换 -->
+      <a class="button" href="#soon">Join the beta</a>
+
+      <!-- 还没换链接时，点按钮会显示这一句 -->
+      <p class="note soon" id="soon">The beta isn’t open yet. Check back soon.</p>
+      <p class="note">iPhone, iOS 18 or later</p>
+      <p class="watch">
+        <svg viewBox="4.5 0 18 24" aria-hidden="true"><rect x="5.5" y="6" width="12.5" height="12" rx="3.5"/><path d="M8.3 6l.7-3.5h5.5l.7 3.5M8.3 18l.7 3.5h5.5l.7-3.5M21 10.5v3"/></svg>
+        Works with Apple Watch
+      </p>
+    </div>
+
+    <div class="demo">
+      <div class="phone" style="--light: url(../assets/en/demo-light.webp); --dark: url(../assets/en/demo-dark.webp)">
+        <video autoplay muted loop playsinline controls preload="metadata" width="600" height="1304"
+               aria-label="Demo: check off a glass of water, tick the rest of today’s supplements, start a reading timer, then open Statistics for this month and this year.">
+          <source src="../assets/en/demo-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
+          <source src="../assets/en/demo-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+          <source src="../assets/en/demo-light.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- poster 写成空的，没有脚本的时候 Chrome 才不会垫一块黑的 -->
+  <section class="features" aria-label="Features">
+    <article>
+      <h2>Drag any card on Home</h2>
+      <p>Touch and hold one, then drop it where you want.</p>
+      <div class="clip" style="--light: url(../assets/en/drag-light.webp); --dark: url(../assets/en/drag-dark.webp)">
+        <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1014"
+               aria-label="Clip: touch and hold Reading and drag it to the front while the other cards make room, then drag the whole Supplements card to the top.">
+          <source src="../assets/en/drag-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
+          <source src="../assets/en/drag-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+          <source src="../assets/en/drag-light.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+    <article>
+      <h2>Subscriptions, added up</h2>
+      <p>Enter a price and cycle to see monthly and yearly costs.</p>
+      <div class="clip" style="--light: url(../assets/en/subscriptions-light.webp); --dark: url(../assets/en/subscriptions-dark.webp)">
+        <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1014"
+               aria-label="Clip: add a language app for $120 a year and see right away that it is $10 a month. After saving, the monthly total goes from $31 to $41 and the yearly total from $372 to $492.">
+          <source src="../assets/en/subscriptions-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
+          <source src="../assets/en/subscriptions-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
+          <source src="../assets/en/subscriptions-light.mp4" type="video/mp4">
+        </video>
+      </div>
+    </article>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    <figure>
+      <figcaption>Pick what to track</figcaption>
+      <picture>
+        <source srcset="../assets/en/pick-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/pick-light.webp" width="780" height="1696" loading="lazy" alt="The first screen: a list of common things to track, such as water, coffee and exercise. Water, Exercise, Reading and Mood are picked.">
+      </picture>
+    </figure>
+    <figure>
+      <figcaption>See your days at a glance</figcaption>
+      <picture>
+        <source srcset="../assets/en/statistics-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/statistics-light.webp" width="780" height="1696" loading="lazy" alt="Statistics: a month calendar where days with more entries are darker. Below, one row per tracker shows the days it was logged.">
+      </picture>
+    </figure>
+    <figure>
+      <figcaption>Reminders before renewals</figcaption>
+      <picture>
+        <source srcset="../assets/en/reminders-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/reminders-light.webp" width="780" height="1696" loading="lazy" alt="Reminders: reading today, then the renewal dates and prices of several memberships.">
+      </picture>
+    </figure>
+    <figure>
+      <figcaption>Log from a widget</figcaption>
+      <picture>
+        <source srcset="../assets/en/widgets-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="../assets/en/widgets-light.webp" width="780" height="1696" loading="lazy" alt="Widgets on the Home Screen: Supplements, a list of six trackers, a heat map and Water. One tap logs an entry.">
+      </picture>
+    </figure>
+  </section>
+
+</main>
+
+<!-- 每段视频的暂停按钮。没有它的时候用浏览器自带的 -->
+<template>
+  <button class="toggle" type="button" data-play="Play" data-pause="Pause"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="pause" d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z"/><path class="play" d="M3 1.2v9.6L10.6 6z"/></svg></button>
+</template>
+
+<script src="../page.js"></script>
+</body>
+</html>

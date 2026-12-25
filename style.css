@@ -1,4 +1,4 @@
-/* 圆角和字体跟 App 一样。颜色在 index.html 里，日间、夜间各一份 */
+/* 圆角和字体跟 App 一样。颜色在 index.html 和 en/index.html 里，日间、夜间各一份 */
 
 @font-face {
   font-family: Poppins;
@@ -24,21 +24,47 @@ body {
   line-height: 1.5;
 }
 
+body:lang(en) { font-family: -apple-system, "Segoe UI", sans-serif; }
+
 main {
   position: relative;
   display: grid;
   gap: 56px;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 48px 20px 56px;
+  padding: 72px 20px 56px;
 }
+
+/* 右上角：换语言，换日间 / 夜间 */
+
+.tools {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.lang {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lang:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
 
 /* 日间 / 夜间的开关，样子跟 App 里的“周 月 年”一样 */
 
 .theme {
-  position: absolute;
-  top: 16px;
-  right: 20px;
+  position: relative;
   display: flex;
   padding: 3px;
   border: 0;
@@ -64,7 +90,7 @@ main {
 .theme[aria-checked="true"]::before { transform: translateX(32px); }
 
 /* 能点的范围比看得见的大一圈 */
-.theme::after { content: ""; position: absolute; inset: -4px; }
+.lang::after, .theme::after { content: ""; position: absolute; inset: -4px; }
 
 .theme svg {
   position: relative;
@@ -149,6 +175,25 @@ h1 {
 .soon { display: none; color: var(--text); scroll-margin-top: 100vh; }
 .soon:target { display: block; }
 .soon:target + .note { display: none; }
+
+/* 手表的图标跟着字的大小变 */
+.watch {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.watch svg {
+  width: 1.03em;
+  height: 1.375em;
+  margin-right: .15em;
+  vertical-align: -.34em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .demo {
   display: grid;
@@ -296,7 +341,7 @@ h2 {
 @media (min-width: 800px) {
   main { gap: 72px; padding: 64px 32px 80px; }
 
-  .theme { right: 32px; }
+  .tools { right: 32px; }
   .hero, .features { grid-template-columns: 1fr 1fr; }
   .hero { align-items: center; }
   .intro { justify-items: start; text-align: left; }
