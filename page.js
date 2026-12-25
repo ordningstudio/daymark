@@ -31,6 +31,12 @@ const updates = [...document.querySelectorAll('video')].map(video => {
   return update
 })
 
+// 换语言：选了哪个就打开哪一页。按“返回”回来时，显示的还是这一页的语言
+const language = document.querySelector('.lang select')
+language.onchange = () => { location.href = language.value }
+addEventListener('pageshow', () => { for (const option of language.options) option.selected = option.defaultSelected })
+language.parentElement.hidden = false
+
 // 日间 / 夜间的开关
 const themeSwitch = document.querySelector('.theme')
 

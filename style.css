@@ -47,19 +47,42 @@ main {
 
 .lang {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: 38px;
-  padding: 0 12px;
-  border-radius: 13px;
-  background: var(--card);
   color: var(--muted);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
 }
 
-.lang:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+/* 字不能小于 16，不然 iPhone 上点一下，整个页面会放大 */
+.lang select {
+  display: block;
+  height: 38px;
+  padding: 0 32px 0 12px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--card);
+  color: inherit;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  appearance: none;
+  field-sizing: content;  /* 只留选中的那种语言的宽度 */
+  cursor: pointer;
+}
+
+/* 触摸屏上点一下，iPhone 也会画出给键盘用的蓝框，这里不要 */
+@media (hover: none) { .lang select { outline: none; } }
+
+.lang svg {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
 
 /* 日间 / 夜间的开关，样子跟 App 里的“周 月 年”一样 */
 
@@ -90,7 +113,7 @@ main {
 .theme[aria-checked="true"]::before { transform: translateX(32px); }
 
 /* 能点的范围比看得见的大一圈 */
-.lang::after, .theme::after { content: ""; position: absolute; inset: -4px; }
+.theme::after { content: ""; position: absolute; inset: -4px; }
 
 .theme svg {
   position: relative;
@@ -139,7 +162,7 @@ h1 {
 }
 
 /* 放不下时在 <wbr> 的地方换行，不从词中间断开 */
-.lead, .note, h2, .features p, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
+.lead, .note, h2, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
 
 .button {
   display: grid;
@@ -176,15 +199,15 @@ h1 {
 .soon:target { display: block; }
 .soon:target + .note { display: none; }
 
-/* 手表的图标跟着字的大小变 */
-.watch {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: .9375rem;
+.devices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
 }
 
-.watch svg {
-  width: 1.03em;
+/* 图标跟着字的大小变 */
+.devices svg {
   height: 1.375em;
   margin-right: .15em;
   vertical-align: -.34em;
@@ -259,16 +282,9 @@ video {
 }
 
 h2 {
-  margin-top: 12px;
+  margin: 8px 0 16px;
   font-size: min(1.5rem, 11.2vw);
   line-height: 1.35;
-}
-
-.features p {
-  margin: 4px 0 20px;
-  color: var(--muted);
-  font-size: min(1rem, 8.8vw);
-  text-wrap: balance;
 }
 
 .clip {
@@ -345,6 +361,7 @@ h2 {
   .hero, .features { grid-template-columns: 1fr 1fr; }
   .hero { align-items: center; }
   .intro { justify-items: start; text-align: left; }
+  .devices { justify-content: start; }
   h1 { font-size: 4.5rem; }
   .lead { font-size: 1.625rem; }
   .button { width: auto; padding-inline: 44px; }
