@@ -1,9 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <style>
-    .page { fill: #fff } .letter { fill: #1f2338 } .dot { fill: #4c6ef5 }
-    @media (prefers-color-scheme: dark) { .page { fill: #1c1c1e } .letter { fill: #fff } .dot { fill: #6c8cff } }
+    .page { fill: #fff } .sky { fill: #63b0d3 } .coral { fill: #ec7f6b } .sand { fill: #ebbd66 } .done { fill: #3f6fb5 }
+    .tick { fill: none; stroke: #fff; stroke-width: 46; stroke-linecap: round; stroke-linejoin: round }
+    @media (prefers-color-scheme: dark) { .page { fill: #1c1c1e } .sky { fill: #56a3c6 } .coral { fill: #cb8173 } .sand { fill: #bd9a57 } .done { fill: #5a90d4 } }
   </style>
   <rect class="page" width="1024" height="1024" rx="230"/>
-  <path class="letter" transform="translate(160,770) scale(.74)" d="M325-702Q436-702 519-658Q602-614 647.5-534.5Q693-455 693-351Q693-248 647.5-168Q602-88 518.5-44Q435 0 325 0L62 0L62-702ZM314-148Q411-148 465-201Q519-254 519-351Q519-448 465-502Q411-556 314-556L233-556L233-148Z"/>
-  <circle class="dot" cx="766" cy="704" r="70"/>
+  <!-- 浏览器标签上很小，所以比 App 图标里的大一圈 -->
+  <g transform="translate(512 512) scale(1.15) translate(-512 -512)">
+    <path class="sky" d="M332.8 156H352.4c48.1 0 72.2 0 90.6 9.3a86 86 0 0 1 37.5 37.5c9.3 18.4 9.3 42.4 9.3 90.6V352.4c0 48.1 0 72.2 -9.3 90.6a86 86 0 0 1 -37.5 37.5c-18.4 9.3 -42.4 9.3 -90.6 9.3H293.6c-48.1 0 -72.2 0 -90.6 -9.3a86 86 0 0 1 -37.5 -37.5c-9.3 -18.4 -9.3 -42.4 -9.3 -90.6V332.8c0 -37.9 0 -56.9 3.7 -72.5a136 136 0 0 1 100.4 -100.4c15.6 -3.7 34.6 -3.7 72.5 -3.7Z"/>
+    <path class="coral" d="M671.6 156H691.2c37.9 0 56.9 0 72.5 3.7a136 136 0 0 1 100.4 100.4c3.7 15.6 3.7 34.6 3.7 72.5V352.4c0 48.1 0 72.2 -9.3 90.6a86 86 0 0 1 -37.5 37.5c-18.4 9.3 -42.4 9.3 -90.6 9.3H671.6c-48.1 0 -72.2 0 -90.6 -9.3a86 86 0 0 1 -37.5 -37.5c-9.3 -18.4 -9.3 -42.4 -9.3 -90.6V293.6c0 -48.1 0 -72.2 9.3 -90.6a86 86 0 0 1 37.5 -37.5c18.4 -9.3 42.4 -9.3 90.6 -9.3Z"/>
+    <path class="sand" d="M293.6 534H352.4c48.1 0 72.2 0 90.6 9.3a86 86 0 0 1 37.5 37.5c9.3 18.4 9.3 42.4 9.3 90.6V730.4c0 48.1 0 72.2 -9.3 90.6a86 86 0 0 1 -37.5 37.5c-18.4 9.3 -42.4 9.3 -90.6 9.3H332.8c-37.9 0 -56.9 0 -72.5 -3.7a136 136 0 0 1 -100.4 -100.4c-3.7 -15.6 -3.7 -34.6 -3.7 -72.5V671.6c0 -48.1 0 -72.2 9.3 -90.6a86 86 0 0 1 37.5 -37.5c18.4 -9.3 42.4 -9.3 90.6 -9.3Z"/>
+    <circle class="done" cx="701" cy="701" r="167"/>
+    <path class="tick" d="M623 709.2L679.2 762.3L779 650"/>
+  </g>
 </svg>

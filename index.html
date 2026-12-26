@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="zh" href="https://ordningstudio.github.io/daymark/">
   <link rel="alternate" hreflang="en" href="https://ordningstudio.github.io/daymark/en/">
   <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="preload" href="assets/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,26 +22,36 @@
       color-scheme: light;
       --page: #f2f2f7;
       --card: #fff;
-      --text: #000;
-      --muted: #636f85;
+      --text: #1c1c1e;
+      --muted: #676768;
       --accent: #3f6fb5;
-      --letter: #1f2338;
-      --dot: #4c6ef5;
+      --on-accent: #fff;
+      --focus: #3f6fb5;
       --frame: #1c1c1e;
+      --icon: #fff;
+      --sky: #63b0d3;
+      --coral: #ec7f6b;
+      --sand: #ebbd66;
+      --done: #3f6fb5;
     }
     .phone, .clip { background-image: var(--light); }
   </style>
   <style media="(prefers-color-scheme: dark)">
     :root {
       color-scheme: dark;
-      --page: #000;
-      --card: #1c1c1e;
-      --text: #fff;
-      --muted: #b0bbcf;
-      --accent: #5a90d4;
-      --letter: #fff;
-      --dot: #6c8cff;
+      --page: #141416;
+      --card: #1f1f22;
+      --text: #f1f1f4;
+      --muted: #a3a3ac;
+      --accent: #3b629b;
+      --on-accent: #e3edfc;
+      --focus: #a5c5f0;
       --frame: #3a3a3c;
+      --icon: #1c1c1e;
+      --sky: #56a3c6;
+      --coral: #cb8173;
+      --sand: #bd9a57;
+      --done: #5a90d4;
     }
     .phone, .clip { background-image: var(--dark); }
   </style>
@@ -87,8 +97,11 @@
   <section class="hero">
     <div class="intro">
       <svg class="icon" viewBox="0 0 1024 1024" width="76" height="76" aria-hidden="true">
-        <path class="letter" transform="translate(160,770) scale(.74)" d="M325-702Q436-702 519-658Q602-614 647.5-534.5Q693-455 693-351Q693-248 647.5-168Q602-88 518.5-44Q435 0 325 0L62 0L62-702ZM314-148Q411-148 465-201Q519-254 519-351Q519-448 465-502Q411-556 314-556L233-556L233-148Z"/>
-        <circle class="dot" cx="766" cy="704" r="70"/>
+        <path class="sky" d="M332.8 156H352.4c48.1 0 72.2 0 90.6 9.3a86 86 0 0 1 37.5 37.5c9.3 18.4 9.3 42.4 9.3 90.6V352.4c0 48.1 0 72.2 -9.3 90.6a86 86 0 0 1 -37.5 37.5c-18.4 9.3 -42.4 9.3 -90.6 9.3H293.6c-48.1 0 -72.2 0 -90.6 -9.3a86 86 0 0 1 -37.5 -37.5c-9.3 -18.4 -9.3 -42.4 -9.3 -90.6V332.8c0 -37.9 0 -56.9 3.7 -72.5a136 136 0 0 1 100.4 -100.4c15.6 -3.7 34.6 -3.7 72.5 -3.7Z"/>
+        <path class="coral" d="M671.6 156H691.2c37.9 0 56.9 0 72.5 3.7a136 136 0 0 1 100.4 100.4c3.7 15.6 3.7 34.6 3.7 72.5V352.4c0 48.1 0 72.2 -9.3 90.6a86 86 0 0 1 -37.5 37.5c-18.4 9.3 -42.4 9.3 -90.6 9.3H671.6c-48.1 0 -72.2 0 -90.6 -9.3a86 86 0 0 1 -37.5 -37.5c-9.3 -18.4 -9.3 -42.4 -9.3 -90.6V293.6c0 -48.1 0 -72.2 9.3 -90.6a86 86 0 0 1 37.5 -37.5c18.4 -9.3 42.4 -9.3 90.6 -9.3Z"/>
+        <path class="sand" d="M293.6 534H352.4c48.1 0 72.2 0 90.6 9.3a86 86 0 0 1 37.5 37.5c9.3 18.4 9.3 42.4 9.3 90.6V730.4c0 48.1 0 72.2 -9.3 90.6a86 86 0 0 1 -37.5 37.5c-18.4 9.3 -42.4 9.3 -90.6 9.3H332.8c-37.9 0 -56.9 0 -72.5 -3.7a136 136 0 0 1 -100.4 -100.4c-3.7 -15.6 -3.7 -34.6 -3.7 -72.5V671.6c0 -48.1 0 -72.2 9.3 -90.6a86 86 0 0 1 37.5 -37.5c18.4 -9.3 42.4 -9.3 90.6 -9.3Z"/>
+        <circle class="done" cx="701" cy="701" r="167"/>
+        <path class="tick" d="M623 709.2L679.2 762.3L779 650"/>
       </svg>
       <h1>DayMark</h1>
       <p class="lead">记录你的每一天。</p>
@@ -121,7 +134,7 @@
     <article>
       <h2>首页的每张卡片<wbr>都能拖动</h2>
       <div class="clip" style="--light: url(assets/drag-light.webp); --dark: url(assets/drag-dark.webp)">
-        <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1014"
+        <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1140"
                aria-label="短片：长按“阅读”，拖到最前面，别的卡片一路让开；再把整张“补剂”拖到最上面。">
           <source src="assets/drag-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
           <source src="assets/drag-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
@@ -132,8 +145,8 @@
     <article>
       <h2>订阅花费<wbr>自动计算</h2>
       <div class="clip" style="--light: url(assets/subscriptions-light.webp); --dark: url(assets/subscriptions-dark.webp)">
-        <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1014"
-               aria-label="短片：添加一个每年 600 元的“语言课”，马上显示折合每月 50 元；保存以后，每月的总数从 76 元变成 126 元，每年的从 906 元变成 1,506 元。">
+        <video muted loop playsinline controls preload="none" poster="data:," width="804" height="1140"
+               aria-label="短片：添加一个每年 600 元的“语言课”，马上显示折合每月 50 元；保存以后，每月的总数从 44 元变成 94 元，每年的从 528 元变成 1,128 元。">
           <source src="assets/subscriptions-light.mp4" type="video/mp4" media="(prefers-color-scheme: light)">
           <source src="assets/subscriptions-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
           <source src="assets/subscriptions-light.mp4" type="video/mp4">
